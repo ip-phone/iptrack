@@ -546,6 +546,64 @@
   <!-- ========================================================= -->
   <script>
     // =========================================================================
+    // UTILIDADES Y NAVEGACIÓN DE VISTAS
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const label = document.getElementById('toast-message');
+      if (!toast || !label) return;
+      label.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function normalizeCode(raw) {
+      const clean = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+      const m = clean.match(/^IP-?(\d{4})-?(\d{3})$/);
+      if (m) return `IP-${m[1]}-${m[2]}`;
+      return clean;
+    }
+
+    function formatNowTime() {
+      const now = new Date();
+      return 'Hoy, ' + now.toLocaleTimeString('es-HN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      });
+    }
+
+    function switchToClientView() {
+      document.getElementById('client-view').classList.remove('hidden');
+      document.getElementById('pin-view').classList.add('hidden');
+      document.getElementById('driver-view').classList.add('hidden');
+      document.getElementById('nav-driver-btn').classList.remove('hidden');
+      document.getElementById('nav-client-btn').classList.add('hidden');
+    }
+
+    function openDriverAccess() {
+      document.getElementById('client-view').classList.add('hidden');
+      document.getElementById('nav-driver-btn').classList.add('hidden');
+      document.getElementById('nav-client-btn').classList.remove('hidden');
+
+      if (isDriverAuthenticated) {
+        document.getElementById('pin-view').classList.add('hidden');
+        document.getElementById('driver-view').classList.remove('hidden');
+        renderDriverCodesGrid();
+        updateDriverSelectionInfo();
+      } else {
+        currentPinEntry = '';
+        updatePinDots();
+        document.getElementById('pin-error').classList.add('hidden');
+        document.getElementById('pin-view').classList.remove('hidden');
+        document.getElementById('driver-view').classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
     // CONFIGURACIÓN DE SINCRONIZACIÓN EN TIEMPO REAL (FIREBASE REALTIME DB)
     // =========================================================================
     const FIREBASE_DB_URL = "https://iptrack-hn-default-rtdb.firebaseio.com/";
