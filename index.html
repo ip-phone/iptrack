@@ -957,6 +957,68 @@
       showToast(msg);
     }
 
+    function updateDriverSelectionInfo() {
+      const count = selectedDriverCodes.length;
+      const countLabel = document.getElementById('selected-count-label');
+      if (countLabel) {
+        countLabel.textContent = count === 1 ? '1 guía' : `${count} guías`;
+      }
+
+      const primaryCode = selectedDriverCodes[0] || 'IP-2026-001';
+      const item = shipments[primaryCode];
+      if (!item) return;
+
+      const pCode = document.getElementById('primary-selected-code');
+      const pStatus = document.getElementById('primary-selected-status');
+      const editCode = document.getElementById('edit-details-code');
+      if (pCode) pCode.textContent = primaryCode;
+      if (pStatus) pStatus.textContent = item.status;
+      if (editCode) editCode.textContent = primaryCode;
+
+      const clientInput = document.getElementById('edit-client-name');
+      const destInput = document.getElementById('edit-destination');
+      const notesInput = document.getElementById('edit-notes');
+      if (clientInput) clientInput.value = item.client || '';
+      if (destInput) destInput.value = item.destination || '';
+      if (notesInput) notesInput.value = item.notes || '';
+    }
+
+    function applyRouteStatus(newStatus, progressValue) {
+      const timeLabel = formatNowTime();
+      const routeMatch = newStatus.match(/^En ruta a\s+(.+)$/i);
+      const newDestination = routeMatch ? routeMatch[1].trim() : null;
+
+      selectedDriverCodes.forEach(code => {
+        const item = shipments[code];
+        if (!item) return;
+
+        item.status = newStatus;
+        item.progress = progressValue;
+        item.updatedAt = timeLabel;
+
+        if (newDestination) {
+          item.destination = newDestination;
+        }
+
+        if (!Array.isArray(item.history)) {
+          item.history = [];
+        }
+        item.history.unshift({
+          status: newStatus,
+          time: timeLabel
+        });
+      });
+
+      saveShipments();
+      renderDriverCodesGrid();
+      updateDriverSelectionInfo();
+
+      const msg = selectedDriverCodes.length === 1
+        ? `${selectedDriverCodes[0]} → ${newStatus}`
+        : `${selectedDriverCodes.length} guías → ${newStatus}`;
+      showToast(msg);
+    }
+
     function publishCustomLocation() {
       const rawPlace = document.getElementById('custom-location-input').value.trim();
       if (!rawPlace) {
