@@ -126,7 +126,7 @@
           <input
             id="tracking-input"
             type="text"
-            placeholder="Ej. IP-2026-001"
+            placeholder="Ej. IP-482917"
             autocomplete="off"
             class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold uppercase placeholder:normal-case placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-[#009B55] focus:bg-white transition"
           />
@@ -144,21 +144,21 @@
     <!-- Estado Inicial / Vacío antes de buscar -->
     <section id="client-empty-state" class="bg-white rounded-3xl p-8 text-center border border-slate-200/80 shadow-sm">
       <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-[#009B55] flex items-center justify-center mx-auto mb-4">
-        <i data-lucide="map-pin" class="w-8 h-8"></i>
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
       </div>
       <h2 class="text-lg font-bold text-slate-900">Ingresa tu código de guía arriba</h2>
       <p class="text-sm text-slate-500 max-w-md mx-auto mt-1">
-        Cada envío cuenta con un código único (por ejemplo <span class="font-semibold text-slate-700">IP-2026-001</span>) para proteger tu privacidad y mostrarte exclusivamente tu entrega.
+        Cada envío cuenta con un código único (por ejemplo <span class="font-semibold text-slate-700">IP-482917</span>) para proteger tu privacidad y mostrarte exclusivamente tu entrega.
       </p>
     </section>
 
     <!-- Mensaje de Guía No Encontrada -->
     <section id="client-not-found" class="hidden bg-white rounded-3xl p-8 text-center border border-red-200 shadow-sm">
       <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
-        <i data-lucide="alert-circle" class="w-7 h-7"></i>
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       </div>
       <h2 class="text-lg font-bold text-slate-900">No encontramos esa guía</h2>
-      <p class="text-sm text-slate-500 mt-1">Verifica que el código esté escrito correctamente (Ej. <span class="font-semibold">IP-2026-001</span>) e inténtalo de nuevo.</p>
+      <p class="text-sm text-slate-500 mt-1">Verifica que el código esté escrito correctamente (Ej. <span class="font-semibold">IP-482917</span>) e inténtalo de nuevo.</p>
     </section>
 
     <!-- Tarjeta de Resultado de Rastreo -->
@@ -168,7 +168,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
             <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Número de Guía</span>
-            <div id="res-code" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">IP-2026-001</div>
+            <div id="res-code" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">IP-482917</div>
           </div>
           <div id="res-live-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#009B55] text-xs font-bold">
             <span class="relative flex h-2.5 w-2.5">
@@ -182,7 +182,7 @@
         <!-- Estado Principal Destacado -->
         <div class="mt-5 bg-slate-900 text-white rounded-2xl p-5 relative overflow-hidden">
           <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
             <span>Estado Actual del Pedido</span>
           </div>
           <div id="res-status" class="text-lg sm:text-xl font-extrabold mt-1.5 leading-snug">
@@ -190,11 +190,11 @@
           </div>
           <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300">
             <span class="inline-flex items-center gap-1">
-              <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               Actualizado: <strong id="res-updated" class="text-white font-semibold">Hoy, 08:30 AM</strong>
             </span>
             <span class="inline-flex items-center gap-1">
-              <i data-lucide="flag" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
               Destino: <strong id="res-destination" class="text-white font-semibold">Santa Rosa de Copán</strong>
             </span>
           </div>
@@ -227,7 +227,7 @@
       <!-- Historial Cronológico de Movimientos -->
       <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80">
         <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2 mb-4">
-          <i data-lucide="history" class="w-5 h-5 text-[#009B55]"></i>
+          <svg class="w-5 h-5 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
           <span>Historial de Recorrido</span>
         </h3>
         <div id="res-timeline" class="space-y-4">
@@ -244,7 +244,7 @@
   <section id="pin-view" class="hidden flex-1 max-w-md w-full mx-auto px-4 py-8 flex-col justify-center">
     <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 text-center">
       <div class="w-14 h-14 rounded-2xl bg-slate-900 text-[#009B55] flex items-center justify-center mx-auto mb-3">
-        <i data-lucide="lock" class="w-7 h-7"></i>
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
       <h2 class="text-xl font-extrabold text-slate-900">Acceso Repartidor</h2>
       <p class="text-xs sm:text-sm text-slate-500 mt-1">Ingresa tu PIN de 4 dígitos para continuar</p>
@@ -295,7 +295,7 @@
       </button>
     </div>
 
-    <!-- PASO 1: SELECCIÓN MÚLTIPLE DE GUÍAS (IP-2026-001 a IP-2026-010) -->
+    <!-- PASO 1: SELECCIÓN MÚLTIPLE DE GUÍAS -->
     <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -318,22 +318,22 @@
 
       <!-- Cuadrícula de los 10 códigos -->
       <div id="driver-codes-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1">
-        <!-- Generado dinámicamente del IP-2026-001 al IP-2026-010 -->
+        <!-- Generado dinámicamente con las 10 guías únicas -->
       </div>
 
       <!-- Acciones rápidas sobre la guía principal seleccionada -->
       <div id="selected-guide-actions" class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
         <div class="text-xs text-slate-600">
-          Estado actual de <strong id="primary-selected-code" class="text-slate-900">IP-2026-001</strong>:
+          Estado actual de <strong id="primary-selected-code" class="text-slate-900">IP-482917</strong>:
           <span id="primary-selected-status" class="font-semibold text-[#009B55]">Saliendo de bodega Lucerna, Ocotepeque</span>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="shareWhatsAppLink()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#009B55] hover:bg-[#008247] active:scale-95 text-white text-xs font-bold transition">
-            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             <span>Enviar Link por WhatsApp</span>
           </button>
           <button onclick="previewSelectedAsClient()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 text-xs font-bold transition">
-            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
             <span>Ver como cliente</span>
           </button>
         </div>
@@ -363,7 +363,7 @@
           onclick="publishCustomLocation()"
           class="px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 whitespace-nowrap"
         >
-          <i data-lucide="map-pin" class="w-4 h-4 text-[#009B55]"></i>
+          <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           <span>Publicar ubicación</span>
         </button>
       </div>
@@ -379,7 +379,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <button onclick="applyRouteStatus('Saliendo de bodega Lucerna, Ocotepeque', 15)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
-            <i data-lucide="warehouse" class="w-4 h-4 text-[#009B55]"></i>
+            <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/></svg>
           </span>
           <div>
             <div class="text-xs font-bold text-[#009B55]">Inicio de Ruta</div>
@@ -389,7 +389,7 @@
 
         <button onclick="applyRouteStatus('Saliendo de bodega San Marcos, Ocotepeque', 15)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
-            <i data-lucide="warehouse" class="w-4 h-4 text-[#009B55]"></i>
+            <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/></svg>
           </span>
           <div>
             <div class="text-xs font-bold text-[#009B55]">Inicio de Ruta</div>
@@ -399,7 +399,7 @@
 
         <button onclick="applyRouteStatus('En ruta a Lucerna, Ocotepeque', 28)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
-            <i data-lucide="navigation" class="w-4 h-4 text-[#009B55]"></i>
+            <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
           <div>
             <div class="text-xs font-semibold text-slate-400">Ocotepeque</div>
@@ -409,7 +409,7 @@
 
         <button onclick="applyRouteStatus('En ruta a San Marcos, Ocotepeque', 28)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
-            <i data-lucide="navigation" class="w-4 h-4 text-[#009B55]"></i>
+            <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
           <div>
             <div class="text-xs font-semibold text-slate-400">Ocotepeque</div>
@@ -419,7 +419,7 @@
 
         <button onclick="applyRouteStatus('En ruta a La Labor, Ocotepeque', 40)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
-            <i data-lucide="navigation" class="w-4 h-4 text-[#009B55]"></i>
+            <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
           <div>
             <div class="text-xs font-semibold text-slate-400">Ocotepeque</div>
@@ -429,7 +429,7 @@
 
         <button onclick="applyRouteStatus('En ruta a Ocotepeque, Ocotepeque', 50)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
-            <i data-lucide="navigation" class="w-4 h-4 text-[#009B55]"></i>
+            <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
           <div>
             <div class="text-xs font-semibold text-slate-400">Ocotepeque</div>
@@ -439,7 +439,7 @@
 
         <button onclick="applyRouteStatus('En ruta a Sinuapa, Ocotepeque', 60)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
-            <i data-lucide="navigation" class="w-4 h-4 text-[#009B55]"></i>
+            <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
           <div>
             <div class="text-xs font-semibold text-slate-400">Ocotepeque</div>
@@ -449,7 +449,7 @@
 
         <button onclick="applyRouteStatus('En ruta a Cucuyagua, Copán', 72)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
-            <i data-lucide="navigation" class="w-4 h-4 text-[#009B55]"></i>
+            <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
           <div>
             <div class="text-xs font-semibold text-slate-400">Copán</div>
@@ -459,7 +459,7 @@
 
         <button onclick="applyRouteStatus('En ruta a Corquín, Copán', 82)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
-            <i data-lucide="navigation" class="w-4 h-4 text-[#009B55]"></i>
+            <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
           <div>
             <div class="text-xs font-semibold text-slate-400">Copán</div>
@@ -469,7 +469,7 @@
 
         <button onclick="applyRouteStatus('En ruta a Santa Rosa de Copán', 92)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
-            <i data-lucide="navigation" class="w-4 h-4 text-[#009B55]"></i>
+            <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
           <div>
             <div class="text-xs font-semibold text-slate-400">Copán</div>
@@ -481,14 +481,14 @@
         <button onclick="applyRouteStatus('Entregado', 100)" class="sm:col-span-2 p-4 rounded-2xl bg-[#009B55] hover:bg-[#008247] active:scale-[0.98] text-white text-left transition flex items-center justify-between shadow-sm">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-              <i data-lucide="check-circle-2" class="w-6 h-6 text-white"></i>
+              <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
             </span>
             <div>
               <div class="text-xs font-semibold text-emerald-100">Finalizar Pedido</div>
               <div class="text-base font-extrabold">Entregado</div>
             </div>
           </div>
-          <i data-lucide="chevron-right" class="w-5 h-5 text-white/80"></i>
+          <svg class="w-5 h-5 text-white/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
         </button>
       </div>
     </div>
@@ -497,7 +497,7 @@
     <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 space-y-3">
       <div>
         <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Opcional · Datos del Envío</span>
-        <h3 class="text-base font-extrabold text-slate-900">Editar detalles de <span id="edit-details-code" class="text-[#009B55]">IP-2026-001</span></h3>
+        <h3 class="text-base font-extrabold text-slate-900">Editar detalles de <span id="edit-details-code" class="text-[#009B55]">IP-482917</span></h3>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
@@ -568,8 +568,8 @@
 
     function normalizeCode(raw) {
       const clean = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
-      const m = clean.match(/^IP-?(\d{4})-?(\d{3})$/);
-      if (m) return `IP-${m[1]}-${m[2]}`;
+      const m = clean.match(/^IP-?(\d+)$/);
+      if (m) return `IP-${m[1]}`;
       return clean;
     }
 
@@ -625,21 +625,32 @@
     // =========================================================================
     const FIREBASE_DB_URL = "https://iptrack-hn-default-rtdb.firebaseio.com/";
 
-    const STORAGE_KEY = 'iptrack_shipments_v3';
-    const PIN_STORAGE_KEY = 'iptrack_driver_pin_2024';
+    const STORAGE_KEY = 'iptrack_shipments_v4';
+    const PIN_STORAGE_KEY = 'iptrack_driver_pin_2420';
     const FIXED_CODES = [
-      'IP-2026-001', 'IP-2026-002', 'IP-2026-003', 'IP-2026-004', 'IP-2026-005',
-      'IP-2026-006', 'IP-2026-007', 'IP-2026-008', 'IP-2026-009', 'IP-2026-010'
+      'IP-482917', 'IP-915304', 'IP-267481', 'IP-739052', 'IP-604189',
+      'IP-358726', 'IP-841963', 'IP-192540', 'IP-576832', 'IP-920475'
     ];
 
-    function buildDefaultShipments() {
-      const data = {};
+    let shipments = {};
+    let selectedCodes = new Set(['IP-482917']);
+    let currentPinEntry = '';
+    let isDriverAuthenticated = false;
+    let activeSearchedCode = null;
+    let isSavingToCloud = false;
+
+    function getCleanDbBaseUrl() {
+      return (FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
+    }
+
+    function createDefaultShipments() {
+      const defaults = {};
       FIXED_CODES.forEach((code, idx) => {
-        data[code] = {
-          code: code,
-          client: `Cliente #${idx + 1}`,
+        defaults[code] = {
+          code,
+          clientName: `Cliente #${idx + 1} · Inversiones Pérez`,
           destination: 'Santa Rosa de Copán',
-          notes: 'Paquete Comercial · Inversiones Pérez',
+          notes: `Pedido Comercial #${idx + 1}`,
           status: 'Saliendo de bodega Lucerna, Ocotepeque',
           progress: 15,
           updatedAt: 'Hoy, 08:00 AM',
@@ -651,81 +662,39 @@
           ]
         };
       });
-      return data;
+      return defaults;
     }
 
     function loadShipmentsLocal() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          const initial = buildDefaultShipments();
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
-          return initial;
-        }
-        const parsed = JSON.parse(raw);
-        const defaults = buildDefaultShipments();
-        FIXED_CODES.forEach(code => {
-          if (!parsed[code]) parsed[code] = defaults[code];
-        });
-        return parsed;
-      } catch (e) {
-        return buildDefaultShipments();
-      }
-    }
-
-    let shipments = loadShipmentsLocal();
-    let selectedDriverCodes = ['IP-2026-001'];
-    let currentPinEntry = '';
-    let isDriverAuthenticated = false;
-    let activeClientCode = '';
-
-    function getCleanFirebaseUrl() {
-      if (!FIREBASE_DB_URL || typeof FIREBASE_DB_URL !== 'string') return '';
-      return FIREBASE_DB_URL.trim().replace(/\/+$/, '');
-    }
-
-    async function syncFromCloud() {
-      // No sobreescribir el panel mientras el repartidor está operando en él
-      const driverView = document.getElementById('driver-view');
-      if (isDriverAuthenticated && driverView && !driverView.classList.contains('hidden')) {
-        return;
-      }
-
-      const baseUrl = getCleanFirebaseUrl();
-      if (!baseUrl) return;
-      try {
-        const response = await fetch(`${baseUrl}/shipments.json?t=${Date.now()}`);
-        if (!response.ok) return;
-        const cloudData = await response.json();
-        if (cloudData && typeof cloudData === 'object') {
-          const defaults = buildDefaultShipments();
+        if (raw) {
+          const parsed = JSON.parse(raw);
           FIXED_CODES.forEach(code => {
-            if (cloudData[code]) {
-              if (!Array.isArray(cloudData[code].history)) {
-                cloudData[code].history = [{
-                  status: cloudData[code].status || 'En tránsito',
-                  time: cloudData[code].updatedAt || 'Reciente'
-                }];
-              }
-              shipments[code] = cloudData[code];
-            } else if (!shipments[code]) {
-              shipments[code] = defaults[code];
+            if (!parsed[code]) {
+              parsed[code] = createDefaultShipments()[code];
             }
           });
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(shipments));
-          refreshVisibleViews();
-        } else if (cloudData === null) {
-          await pushToCloud();
+          return parsed;
         }
       } catch (e) {
-        console.warn('Esperando conexión con Firebase:', e);
+        console.warn('No se pudo leer almacenamiento local:', e);
       }
+      const initial = createDefaultShipments();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+      } catch (e) {}
+      return initial;
     }
 
-    let isSavingToCloud = false;
-    async function pushToCloud() {
-      const baseUrl = getCleanFirebaseUrl();
-      if (!baseUrl || isSavingToCloud) return;
+    async function saveShipments() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(shipments));
+      } catch (e) {}
+
+      const baseUrl = getCleanDbBaseUrl();
+      if (!baseUrl) return;
+
       isSavingToCloud = true;
       try {
         await fetch(`${baseUrl}/shipments.json`, {
@@ -733,41 +702,65 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(shipments)
         });
-      } catch (e) {
-        console.warn('Error subiendo cambios a Firebase:', e);
+      } catch (err) {
+        console.warn('Error sincronizando con Firebase:', err);
       } finally {
         isSavingToCloud = false;
       }
     }
 
-    async function pushToCloud() {
-      const baseUrl = getCleanFirebaseUrl();
-      if (!baseUrl) return;
-      try {
-        await fetch(`${baseUrl}/shipments.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(shipments)
-        });
-      } catch (e) {
-        console.warn('Error subiendo cambios a Firebase:', e);
-      }
-    }
+    async function syncFromCloud() {
+      const baseUrl = getCleanDbBaseUrl();
+      if (!baseUrl || isSavingToCloud) return;
 
-    function saveShipments() {
+      const driverView = document.getElementById('driver-view');
+      if (driverView && !driverView.classList.contains('hidden')) return;
+
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(shipments));
-      } catch (e) {
-        console.error('Error guardando datos locales', e);
+        const res = await fetch(`${baseUrl}/shipments.json?t=${Date.now()}`, {
+          cache: 'no-store'
+        });
+        if (!res.ok) return;
+        const cloudData = await res.json();
+
+        if (cloudData && typeof cloudData === 'object') {
+          let changed = false;
+          FIXED_CODES.forEach(code => {
+            if (cloudData[code]) {
+              if (!Array.isArray(cloudData[code].history)) {
+                cloudData[code].history = [
+                  { status: cloudData[code].status, time: cloudData[code].updatedAt || 'Hoy' }
+                ];
+              }
+              if (JSON.stringify(shipments[code]) !== JSON.stringify(cloudData[code])) {
+                shipments[code] = cloudData[code];
+                changed = true;
+              }
+            }
+          });
+          if (changed) {
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(shipments));
+            } catch (e) {}
+            refreshVisibleViews();
+          }
+        } else if (cloudData === null) {
+          await saveShipments();
+        }
+      } catch (err) {
+        // Silencioso en caso de intermitencia de red
       }
-      pushToCloud();
     }
 
     function refreshVisibleViews() {
-      if (activeClientCode && !document.getElementById('client-view').classList.contains('hidden')) {
-        searchTrackingCode(activeClientCode, true);
+      if (activeSearchedCode && shipments[activeSearchedCode]) {
+        const clientView = document.getElementById('client-view');
+        if (clientView && !clientView.classList.contains('hidden')) {
+          renderClientResult(activeSearchedCode);
+        }
       }
-      if (isDriverAuthenticated && !document.getElementById('driver-view').classList.contains('hidden')) {
+      const driverView = document.getElementById('driver-view');
+      if (driverView && !driverView.classList.contains('hidden')) {
         renderDriverCodesGrid();
         updateDriverSelectionInfo();
       }
@@ -775,9 +768,9 @@
 
     function getDriverPin() {
       try {
-        return localStorage.getItem(PIN_STORAGE_KEY) || '2024';
+        return localStorage.getItem(PIN_STORAGE_KEY) || '2420';
       } catch (e) {
-        return '2024';
+        return '2420';
       }
     }
 
@@ -785,27 +778,36 @@
       isDriverAuthenticated = false;
       currentPinEntry = '';
       switchToClientView();
-      showToast('Panel bloqueado');
+      showToast('Sesión de repartidor bloqueada');
     }
 
-    // =========================================================
-    // TECLADO PIN DEL REPARTIDOR
-    // =========================================================
+    // =========================================================================
+    // LÓGICA DE PIN
+    // =========================================================================
+    function updatePinDots() {
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById(`pin-dot-${i}`);
+        if (i < currentPinEntry.length) {
+          dot.classList.remove('border-slate-300');
+          dot.classList.add('bg-[#009B55]', 'border-[#009B55]');
+        } else {
+          dot.classList.add('border-slate-300');
+          dot.classList.remove('bg-[#009B55]', 'border-[#009B55]');
+        }
+      }
+    }
+
     function pressPinDigit(digit) {
       if (currentPinEntry.length >= 4) return;
       currentPinEntry += digit;
       updatePinDots();
+      document.getElementById('pin-error').classList.add('hidden');
 
       if (currentPinEntry.length === 4) {
         setTimeout(() => {
           if (currentPinEntry === getDriverPin()) {
             isDriverAuthenticated = true;
-            const pinView = document.getElementById('pin-view');
-            const driverView = document.getElementById('driver-view');
-            if (pinView) { pinView.classList.add('hidden'); pinView.classList.remove('flex'); }
-            if (driverView) driverView.classList.remove('hidden');
-            renderDriverCodesGrid();
-            updateDriverSelectionInfo();
+            openDriverAccess();
             showToast('Acceso concedido');
           } else {
             document.getElementById('pin-error').classList.remove('hidden');
@@ -821,154 +823,171 @@
       updatePinDots();
     }
 
-    function updatePinDots() {
-      for (let i = 0; i < 4; i++) {
-        const dot = document.getElementById(`pin-dot-${i}`);
-        if (i < currentPinEntry.length) {
-          dot.classList.remove('border-slate-300');
-          dot.classList.add('bg-[#009B55]', 'border-[#009B55]');
-        } else {
-          dot.classList.remove('bg-[#009B55]', 'border-[#009B55]');
-          dot.classList.add('border-slate-300');
-        }
+    function changeDriverPin() {
+      const input = document.getElementById('new-pin-input');
+      const val = (input.value || '').trim();
+      if (!/^\d{4}$/.test(val)) {
+        showToast('El PIN debe tener exactamente 4 números');
+        return;
       }
+      try {
+        localStorage.setItem(PIN_STORAGE_KEY, val);
+      } catch (e) {}
+      input.value = '';
+      showToast('PIN actualizado correctamente');
     }
 
-    // =========================================================
-    // LÓGICA DE CONSULTA DEL CLIENTE
-    // =========================================================
+    // =========================================================================
+    // LÓGICA DE VISTA DEL CLIENTE
+    // =========================================================================
     function handleSearchSubmit(e) {
       e.preventDefault();
-      const inputVal = document.getElementById('tracking-input').value;
-      if (!inputVal.trim()) return;
-      searchTrackingCode(inputVal, false);
+      const input = document.getElementById('tracking-input').value;
+      searchTrackingCode(input);
     }
 
-    function searchTrackingCode(rawCode, silent = false) {
+    function searchTrackingCode(rawCode) {
       const code = normalizeCode(rawCode);
       document.getElementById('tracking-input').value = code;
-      const item = shipments[code];
 
+      if (!code) return;
+
+      const record = shipments[code];
       document.getElementById('client-empty-state').classList.add('hidden');
 
-      if (!item) {
-        activeClientCode = '';
+      if (!record) {
+        activeSearchedCode = null;
         document.getElementById('client-result').classList.add('hidden');
         document.getElementById('client-not-found').classList.remove('hidden');
         return;
       }
 
-      activeClientCode = code;
+      activeSearchedCode = code;
       document.getElementById('client-not-found').classList.add('hidden');
-      document.getElementById('client-result').classList.remove('hidden');
+      renderClientResult(code);
+    }
 
-      document.getElementById('res-code').textContent = item.code;
-      document.getElementById('res-status').textContent = item.status;
-      document.getElementById('res-updated').textContent = item.updatedAt;
-      document.getElementById('res-destination').textContent = item.destination;
-      document.getElementById('res-client').textContent = item.client;
-      document.getElementById('res-notes').textContent = item.notes;
+    function renderClientResult(code) {
+      const record = shipments[code];
+      if (!record) return;
 
-      const isDelivered = item.status.toLowerCase() === 'entregado' || item.progress >= 100;
-      const progress = isDelivered ? 100 : (item.progress || 25);
+      document.getElementById('res-code').textContent = record.code;
+      document.getElementById('res-status').textContent = record.status;
+      document.getElementById('res-updated').textContent = record.updatedAt;
+      document.getElementById('res-destination').textContent = record.destination || 'Santa Rosa de Copán';
+      document.getElementById('res-client').textContent = record.clientName || 'Cliente Inversiones Pérez';
+      document.getElementById('res-notes').textContent = record.notes || 'Paquete Comercial';
+
+      const progress = record.progress || 20;
       document.getElementById('res-progress-text').textContent = `${progress}%`;
       document.getElementById('res-progress-bar').style.width = `${progress}%`;
 
+      const badge = document.getElementById('res-live-badge');
       const badgeText = document.getElementById('res-badge-text');
-      badgeText.textContent = isDelivered ? 'ENTREGADO' : 'EN RUTA';
+      if (record.status.toLowerCase() === 'entregado') {
+        badge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold';
+        badgeText.textContent = 'ENTREGADO';
+      } else {
+        badge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#009B55] text-xs font-bold';
+        badgeText.textContent = 'EN RUTA';
+      }
 
-      // Renderizar Historial
-      const timeline = document.getElementById('res-timeline');
-      timeline.innerHTML = '';
-      const historyList = Array.isArray(item.history) ? item.history : [];
-      historyList.forEach((entry, idx) => {
-        const isFirst = idx === 0;
+      const timelineEl = document.getElementById('res-timeline');
+      timelineEl.innerHTML = '';
+
+      record.history.forEach((item, index) => {
+        const isLatest = index === 0;
         const row = document.createElement('div');
-        row.className = 'flex items-start gap-3';
+        row.className = 'flex items-start gap-3.5';
         row.innerHTML = `
-          <div class="mt-1 w-3 h-3 rounded-full shrink-0 ${isFirst ? 'bg-[#009B55] ring-4 ring-emerald-100' : 'bg-slate-300'}"></div>
-          <div class="flex-1 pb-3 border-b border-slate-100 last:border-none">
-            <div class="text-sm font-bold ${isFirst ? 'text-slate-900' : 'text-slate-600'}">${entry.status}</div>
-            <div class="text-xs text-slate-400 mt-0.5">${entry.time}</div>
+          <div class="flex flex-col items-center mt-1">
+            <span class="w-3.5 h-3.5 rounded-full ${isLatest ? 'bg-[#009B55] ring-4 ring-emerald-100' : 'bg-slate-300'}"></span>
+            ${index < record.history.length - 1 ? '<span class="w-0.5 h-8 bg-slate-200 mt-1"></span>' : ''}
+          </div>
+          <div class="flex-1 pb-1">
+            <div class="text-sm font-bold ${isLatest ? 'text-slate-900' : 'text-slate-600'}">${item.status}</div>
+            <div class="text-xs text-slate-400 mt-0.5">${item.time}</div>
           </div>
         `;
-        timeline.appendChild(row);
+        timelineEl.appendChild(row);
       });
 
-      if (!silent) {
-        // Íconos SVG nativos integrados (no requiere librería externa)
-      }
+      document.getElementById('client-result').classList.remove('hidden');
     }
 
-    // =========================================================
-    // LÓGICA DEL PANEL DE REPARTIDOR (SELECCIÓN MÚLTIPLE + 1 TOQUE)
-    // =========================================================
+    // =========================================================================
+    // LÓGICA DE PANEL DE REPARTIDOR
+    // =========================================================================
     function renderDriverCodesGrid() {
       const grid = document.getElementById('driver-codes-grid');
+      if (!grid) return;
       grid.innerHTML = '';
 
       FIXED_CODES.forEach(code => {
-        const isSelected = selectedDriverCodes.includes(code);
+        const isSelected = selectedCodes.has(code);
         const item = shipments[code];
-        const shortNum = code.replace('IP-2026-', '#');
         const isDelivered = item && item.status.toLowerCase() === 'entregado';
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.onclick = () => toggleDriverCode(code);
+        btn.onclick = () => toggleCodeSelection(code);
         btn.className = `p-3 rounded-2xl border text-left transition active:scale-95 flex flex-col justify-between ${
           isSelected
-            ? 'bg-slate-900 text-white border-slate-900 shadow-sm ring-2 ring-[#009B55]'
+            ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
             : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
         }`;
 
         btn.innerHTML = `
-          <div class="flex items-center justify-between w-full">
-            <span class="text-xs font-extrabold tracking-tight">${shortNum}</span>
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-extrabold tracking-tight">${code}</span>
             <span class="w-4 h-4 rounded-md flex items-center justify-center text-[10px] font-bold ${
               isSelected ? 'bg-[#009B55] text-white' : 'bg-white border border-slate-300 text-transparent'
             }">✓</span>
           </div>
-          <div class="text-[11px] font-bold mt-1 truncate ${isSelected ? 'text-emerald-400' : 'text-slate-600'}">${code}</div>
-          <div class="text-[10px] mt-0.5 truncate ${
-            isDelivered ? 'text-[#009B55] font-bold' : (isSelected ? 'text-slate-300' : 'text-slate-400')
-          }">${item ? item.status : ''}</div>
+          <div class="text-[10px] mt-1.5 truncate ${
+            isSelected ? 'text-emerald-300' : isDelivered ? 'text-[#009B55] font-bold' : 'text-slate-400'
+          }">
+            ${item ? item.status : 'Listo'}
+          </div>
         `;
         grid.appendChild(btn);
       });
     }
 
-    function toggleDriverCode(code) {
-      if (selectedDriverCodes.includes(code)) {
-        if (selectedDriverCodes.length > 1) {
-          selectedDriverCodes = selectedDriverCodes.filter(c => c !== code);
-        } else {
-          showToast('Debe quedar al menos 1 guía seleccionada');
+    function toggleCodeSelection(code) {
+      if (selectedCodes.has(code)) {
+        if (selectedCodes.size > 1) {
+          selectedCodes.delete(code);
         }
       } else {
-        selectedDriverCodes.push(code);
+        selectedCodes.add(code);
       }
       renderDriverCodesGrid();
       updateDriverSelectionInfo();
     }
 
     function selectAllCodes() {
-      selectedDriverCodes = [...FIXED_CODES];
+      FIXED_CODES.forEach(c => selectedCodes.add(c));
       renderDriverCodesGrid();
       updateDriverSelectionInfo();
-      showToast('10 guías seleccionadas');
+      showToast('Las 10 guías seleccionadas');
     }
 
     function clearSelectedCodes() {
-      const timeLabel = formatNowTime();
-      selectedDriverCodes.forEach(code => {
-        const item = shipments[code];
-        if (!item) return;
-        item.updatedAt = timeLabel;
-        item.history = [
+      if (selectedCodes.size === 0) {
+        showToast('Selecciona al menos una guía');
+        return;
+      }
+
+      const nowStr = formatNowTime();
+      selectedCodes.forEach(code => {
+        const current = shipments[code];
+        if (!current) return;
+        current.updatedAt = nowStr;
+        current.history = [
           {
-            status: item.status || 'Saliendo de bodega Lucerna, Ocotepeque',
-            time: timeLabel
+            status: current.status,
+            time: nowStr
           }
         ];
       });
@@ -976,184 +995,141 @@
       saveShipments();
       renderDriverCodesGrid();
       updateDriverSelectionInfo();
+      if (activeSearchedCode && selectedCodes.has(activeSearchedCode)) {
+        renderClientResult(activeSearchedCode);
+      }
+      showToast(`Historial borrado (${selectedCodes.size} ${selectedCodes.size === 1 ? 'guía' : 'guías'})`);
+    }
 
-      const msg = selectedDriverCodes.length === 1
-        ? `Historial limpiado para ${selectedDriverCodes[0]}`
-        : `Historial limpiado para ${selectedDriverCodes.length} guías`;
-      showToast(msg);
+    function getPrimarySelectedCode() {
+      return Array.from(selectedCodes)[0] || 'IP-482917';
     }
 
     function updateDriverSelectionInfo() {
-      const count = selectedDriverCodes.length;
+      const count = selectedCodes.size;
       const countLabel = document.getElementById('selected-count-label');
       if (countLabel) {
         countLabel.textContent = count === 1 ? '1 guía' : `${count} guías`;
       }
 
-      const primaryCode = selectedDriverCodes[0] || 'IP-2026-001';
-      const item = shipments[primaryCode];
-      if (!item) return;
+      const primary = getPrimarySelectedCode();
+      const record = shipments[primary];
+      if (!record) return;
 
-      const pCode = document.getElementById('primary-selected-code');
-      const pStatus = document.getElementById('primary-selected-status');
-      const editCode = document.getElementById('edit-details-code');
-      if (pCode) pCode.textContent = primaryCode;
-      if (pStatus) pStatus.textContent = item.status;
-      if (editCode) editCode.textContent = primaryCode;
-
-      const clientInput = document.getElementById('edit-client-name');
+      const primaryCodeEl = document.getElementById('primary-selected-code');
+      const primaryStatusEl = document.getElementById('primary-selected-status');
+      const editDetailsEl = document.getElementById('edit-details-code');
+      const clientNameInput = document.getElementById('edit-client-name');
       const destInput = document.getElementById('edit-destination');
       const notesInput = document.getElementById('edit-notes');
-      if (clientInput) clientInput.value = item.client || '';
-      if (destInput) destInput.value = item.destination || '';
-      if (notesInput) notesInput.value = item.notes || '';
+
+      if (primaryCodeEl) primaryCodeEl.textContent = primary;
+      if (primaryStatusEl) primaryStatusEl.textContent = record.status;
+      if (editDetailsEl) editDetailsEl.textContent = primary;
+      if (clientNameInput) clientNameInput.value = record.clientName || '';
+      if (destInput) destInput.value = record.destination || '';
+      if (notesInput) notesInput.value = record.notes || '';
     }
 
-    function applyRouteStatus(newStatus, progressValue) {
-      const timeLabel = formatNowTime();
-      const routeMatch = newStatus.match(/^En ruta a\s+(.+)$/i);
-      const newDestination = routeMatch ? routeMatch[1].trim() : null;
+    function applyRouteStatus(statusText, progressValue) {
+      if (selectedCodes.size === 0) {
+        showToast('Selecciona al menos una guía');
+        return;
+      }
 
-      selectedDriverCodes.forEach(code => {
-        const item = shipments[code];
-        if (!item) return;
+      const nowStr = formatNowTime();
+      const routeMatch = statusText.match(/^En ruta a\s+(.+)$/i);
+      const extractedDestination = routeMatch ? routeMatch[1].trim() : null;
 
-        item.status = newStatus;
-        item.progress = progressValue;
-        item.updatedAt = timeLabel;
-
-        if (newDestination) {
-          item.destination = newDestination;
+      selectedCodes.forEach(code => {
+        const current = shipments[code];
+        if (!current) return;
+        current.status = statusText;
+        current.progress = progressValue;
+        current.updatedAt = nowStr;
+        if (extractedDestination) {
+          current.destination = extractedDestination;
         }
-
-        if (!Array.isArray(item.history)) {
-          item.history = [];
+        if (!Array.isArray(current.history)) {
+          current.history = [];
         }
-        item.history.unshift({
-          status: newStatus,
-          time: timeLabel
+        current.history.unshift({
+          status: statusText,
+          time: nowStr
         });
       });
 
       saveShipments();
       renderDriverCodesGrid();
       updateDriverSelectionInfo();
-
-      const msg = selectedDriverCodes.length === 1
-        ? `${selectedDriverCodes[0]} → ${newStatus}`
-        : `${selectedDriverCodes.length} guías → ${newStatus}`;
-      showToast(msg);
+      showToast(`Actualizado (${selectedCodes.size}): ${statusText}`);
     }
 
     function publishCustomLocation() {
-      const rawPlace = document.getElementById('custom-location-input').value.trim();
-      if (!rawPlace) {
-        showToast('Escribe el nombre del lugar primero');
+      const input = document.getElementById('custom-location-input');
+      const place = (input.value || '').trim();
+      if (!place) {
+        showToast('Escribe una ubicación primero');
         return;
       }
-      const fullStatus = `Ubicación actual: ${rawPlace}`;
-      applyRouteStatus(fullStatus, 65);
+      applyRouteStatus(`Ubicación actual: ${place}`, 65);
     }
 
     function saveShipmentDetails() {
-      const primaryCode = selectedDriverCodes[0] || 'IP-2026-001';
-      const item = shipments[primaryCode];
-      if (!item) return;
+      const primary = getPrimarySelectedCode();
+      const record = shipments[primary];
+      if (!record) return;
 
-      item.client = document.getElementById('edit-client-name').value.trim() || item.client;
-      item.destination = document.getElementById('edit-destination').value.trim() || item.destination;
-      item.notes = document.getElementById('edit-notes').value.trim() || item.notes;
+      record.clientName = document.getElementById('edit-client-name').value.trim() || record.clientName;
+      record.destination = document.getElementById('edit-destination').value.trim() || record.destination;
+      record.notes = document.getElementById('edit-notes').value.trim() || record.notes;
 
       saveShipments();
-      showToast(`Datos guardados para ${primaryCode}`);
-    }
-
-    function changeDriverPin() {
-      const newPin = document.getElementById('new-pin-input').value.trim();
-      if (!/^\d{4}$/.test(newPin)) {
-        showToast('El PIN debe tener exactamente 4 números');
-        return;
-      }
-      try {
-        localStorage.setItem(PIN_STORAGE_KEY, newPin);
-      } catch (e) {}
-      document.getElementById('new-pin-input').value = '';
-      showToast('Nuevo PIN guardado correctamente');
+      updateDriverSelectionInfo();
+      showToast(`Datos guardados para ${primary}`);
     }
 
     function previewSelectedAsClient() {
-      const primaryCode = selectedDriverCodes[0] || 'IP-2026-001';
+      const primary = getPrimarySelectedCode();
       switchToClientView();
-      searchTrackingCode(primaryCode, false);
+      searchTrackingCode(primary);
     }
 
     function shareWhatsAppLink() {
-      const primaryCode = selectedDriverCodes[0] || 'IP-2026-001';
-      const item = shipments[primaryCode];
-      const baseUrl = window.location.href.split('?')[0].split('#')[0];
-      const trackingUrl = `${baseUrl}?guia=${encodeURIComponent(primaryCode)}`;
-      const message = `Hola ${item.client}, rastrea tu pedido de Inversiones Pérez en vivo aquí:\n\nGuía: *${primaryCode}*\nEstado: ${item.status}\nEnlace: ${trackingUrl}`;
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      const primary = getPrimarySelectedCode();
+      const record = shipments[primary];
+      const baseUrl = window.location.href.split('?')[0];
+      const shareUrl = `${baseUrl}?guia=${encodeURIComponent(primary)}`;
+
+      const text = `Hola${record && record.clientName ? ' ' + record.clientName : ''}, rastrea tu pedido de *Inversiones Pérez* (Guía *${primary}*) aquí:\n${shareUrl}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
       window.open(waUrl, '_blank');
     }
 
-    // =========================================================
-    // INICIALIZACIÓN AL CARGAR LA PÁGINA (COMPATIBLE GITHUB PAGES)
-    // =========================================================
-    window.addEventListener('storage', (event) => {
-      if (event.key === STORAGE_KEY && event.newValue) {
-        try {
-          shipments = JSON.parse(event.newValue);
-          refreshVisibleViews();
-        } catch (e) {}
-      }
-    });
+    // =========================================================================
+    // INICIALIZACIÓN
+    // =========================================================================
+    function initApp() {
+      shipments = loadShipmentsLocal();
 
-    // Asegurar acceso global en window para GitHub Pages y Safari iOS
-    window.switchToClientView = switchToClientView;
-    window.openDriverAccess = openDriverAccess;
-    window.logoutDriver = logoutDriver;
-    window.pressPinDigit = pressPinDigit;
-    window.deletePinDigit = deletePinDigit;
-    window.handleSearchSubmit = handleSearchSubmit;
-    window.toggleDriverCode = toggleDriverCode;
-    window.selectAllCodes = selectAllCodes;
-    window.clearSelectedCodes = clearSelectedCodes;
-    window.applyRouteStatus = applyRouteStatus;
-    window.publishCustomLocation = publishCustomLocation;
-    window.saveShipmentDetails = saveShipmentDetails;
-    window.changeDriverPin = changeDriverPin;
-    window.previewSelectedAsClient = previewSelectedAsClient;
-    window.shareWhatsAppLink = shareWhatsAppLink;
-
-    async function initApp() {
-      // Enlazar eventos directos además de onclick para máxima compatibilidad en Safari iOS
-      const navDriverBtn = document.getElementById('nav-driver-btn');
-      if (navDriverBtn) {
-        navDriverBtn.addEventListener('click', function(e) {
-          e.preventDefault();
-          openDriverAccess();
-        });
-      }
-      const navClientBtn = document.getElementById('nav-client-btn');
-      if (navClientBtn) {
-        navClientBtn.addEventListener('click', function(e) {
-          e.preventDefault();
-          switchToClientView();
-        });
+      // Revisar si el cliente abrió un link directo con ?guia=IP-482917
+      const params = new URLSearchParams(window.location.search);
+      const guiaParam = params.get('guia');
+      if (guiaParam) {
+        searchTrackingCode(guiaParam);
       }
 
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const urlGuide = params.get('guia') || params.get('code');
-        if (urlGuide) {
-          searchTrackingCode(urlGuide, false);
-        }
-      } catch (e) {}
-
-      // Sincronizar datos iniciales desde Firebase y mantener actualización cada 4 segundos
-      await syncFromCloud();
+      // Sincronizar con la nube al iniciar y cada 4 segundos para vista cliente
+      syncFromCloud();
       setInterval(syncFromCloud, 4000);
+
+      // Escuchar cambios instantáneos entre pestañas del mismo navegador
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY) {
+          shipments = loadShipmentsLocal();
+          refreshVisibleViews();
+        }
+      });
     }
 
     if (document.readyState === 'loading') {
