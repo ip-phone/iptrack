@@ -949,10 +949,6 @@
         item.progress = progressValue;
         item.updatedAt = timeLabel;
 
-        // Actualizar el Destino automáticamente según la ruta seleccionada
-        if (newStatus.toLowerCase().startsWith('en ruta a ')) {
-          item.destination = newStatus.replace(/^en ruta a\s+/i, '').trim();
-        } else if (newStatus.toLowerCase().startsWith('saliendo de bodega ')) {
         // Actualizar el Destino únicamente cuando se presiona "En ruta a..."
         if (newStatus.toLowerCase().startsWith('en ruta a ')) {
           item.destination = newStatus.replace(/^en ruta a\s+/i, '').trim();
