@@ -126,7 +126,7 @@
           <input
             id="tracking-input"
             type="text"
-            placeholder="Ej. IP-482917"
+            placeholder="Ej. IP-000000"
             autocomplete="off"
             class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 font-semibold uppercase placeholder:normal-case placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-[#009B55] focus:bg-white transition"
           />
@@ -148,8 +148,17 @@
       </div>
       <h2 class="text-lg font-bold text-slate-900">Ingresa tu código de guía arriba</h2>
       <p class="text-sm text-slate-500 max-w-md mx-auto mt-1">
-        Cada envío cuenta con un código único (por ejemplo <span class="font-semibold text-slate-700">IP-482917</span>) para proteger tu privacidad y mostrarte exclusivamente tu entrega.
+        Cada envío cuenta con un código único (por ejemplo <span class="font-semibold text-slate-700">IP-000000</span>) para proteger tu privacidad y mostrarte exclusivamente tu entrega.
       </p>
+    </section>
+
+    <!-- Mensaje de Guía No Encontrada -->
+    <section id="client-not-found" class="hidden bg-white rounded-3xl p-8 text-center border border-red-200 shadow-sm">
+      <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <h2 class="text-lg font-bold text-slate-900">No encontramos esa guía</h2>
+      <p class="text-sm text-slate-500 mt-1">Verifica que el código esté escrito correctamente (Ej. <span class="font-semibold">IP-000000</span>) e inténtalo de nuevo.</p>
     </section>
 
     <!-- Mensaje de Guía No Encontrada -->
@@ -377,37 +386,57 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <button onclick="applyRouteStatus('Saliendo de bodega Lucerna, Ocotepeque', 15)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
+        <button onclick="applyRouteStatus('Recibido en bodega Miami, Florida', 10)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/></svg>
           </span>
           <div>
-            <div class="text-xs font-bold text-[#009B55]">Inicio de Ruta</div>
-            <div class="text-sm font-extrabold text-slate-900">Saliendo de bodega Lucerna, Ocotepeque</div>
+            <div class="text-xs font-bold text-[#009B55]">Casillero USA</div>
+            <div class="text-sm font-extrabold text-slate-900">Recibido en bodega Miami, Florida</div>
           </div>
         </button>
 
-        <button onclick="applyRouteStatus('Saliendo de bodega San Marcos, Ocotepeque', 15)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
+        <button onclick="applyRouteStatus('Saliendo de bodega Miami, Florida ruta Honduras', 20)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          </span>
+          <div>
+            <div class="text-xs font-bold text-[#009B55]">Casillero USA</div>
+            <div class="text-sm font-extrabold text-slate-900">Saliendo de bodega Miami, Florida ruta Honduras</div>
+          </div>
+        </button>
+
+        <button onclick="applyRouteStatus('Recibido en bodega Honduras', 30)" class="sm:col-span-2 p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/></svg>
           </span>
           <div>
-            <div class="text-xs font-bold text-[#009B55]">Inicio de Ruta</div>
+            <div class="text-xs font-bold text-[#009B55]">Casillero USA · Aduana / Centro de Distribución</div>
+            <div class="text-sm font-extrabold text-slate-900">Recibido en bodega Honduras</div>
+          </div>
+        </button>
+
+        <button onclick="applyRouteStatus('Saliendo de bodega San Marcos, Ocotepeque', 35)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-emerald-100 text-[#009B55] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/></svg>
+          </span>
+          <div>
+            <div class="text-xs font-bold text-[#009B55]">Bodega Origen</div>
             <div class="text-sm font-extrabold text-slate-900">Saliendo de bodega San Marcos, Ocotepeque</div>
           </div>
         </button>
 
-        <button onclick="applyRouteStatus('En ruta a Lucerna, Ocotepeque', 28)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
-          <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        <button onclick="applyRouteStatus('Saliendo de bodega Lucerna, Ocotepeque', 35)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-emerald-100 text-[#009B55] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/></svg>
           </span>
           <div>
-            <div class="text-xs font-semibold text-slate-400">Ocotepeque</div>
-            <div class="text-sm font-extrabold text-slate-900">En ruta a Lucerna, Ocotepeque</div>
+            <div class="text-xs font-bold text-[#009B55]">Bodega Origen</div>
+            <div class="text-sm font-extrabold text-slate-900">Saliendo de bodega Lucerna, Ocotepeque</div>
           </div>
         </button>
 
-        <button onclick="applyRouteStatus('En ruta a San Marcos, Ocotepeque', 28)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
+        <button onclick="applyRouteStatus('En ruta a San Marcos, Ocotepeque', 50)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
@@ -417,7 +446,7 @@
           </div>
         </button>
 
-        <button onclick="applyRouteStatus('En ruta a La Labor, Ocotepeque', 40)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
+        <button onclick="applyRouteStatus('En ruta a La Labor, Ocotepeque', 50)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
@@ -437,7 +466,7 @@
           </div>
         </button>
 
-        <button onclick="applyRouteStatus('En ruta a Sinuapa, Ocotepeque', 60)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
+        <button onclick="applyRouteStatus('En ruta a Sinuapa, Ocotepeque', 50)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
@@ -447,7 +476,7 @@
           </div>
         </button>
 
-        <button onclick="applyRouteStatus('En ruta a Cucuyagua, Copán', 72)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
+        <button onclick="applyRouteStatus('En ruta a Cucuyagua, Copán', 50)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
@@ -457,7 +486,7 @@
           </div>
         </button>
 
-        <button onclick="applyRouteStatus('En ruta a Corquín, Copán', 82)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
+        <button onclick="applyRouteStatus('En ruta a Corquín, Copán', 50)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
@@ -467,7 +496,7 @@
           </div>
         </button>
 
-        <button onclick="applyRouteStatus('En ruta a Santa Rosa de Copán', 92)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
+        <button onclick="applyRouteStatus('En ruta a Santa Rosa de Copán', 50)" class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#009B55] active:scale-[0.98] text-left transition flex items-center gap-3">
           <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           </span>
@@ -1072,7 +1101,7 @@
         showToast('Escribe una ubicación primero');
         return;
       }
-      applyRouteStatus(`Ubicación actual: ${place}`, 65);
+      applyRouteStatus(`Ubicación actual: ${place}`, 50);
     }
 
     function saveShipmentDetails() {
