@@ -49,30 +49,38 @@
   <!-- HEADER PRINCIPAL -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
     <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
-      <!-- Logo iP Track (carga logo-iptrack.png y tiene respaldo SVG exacto) -->
-      <button onclick="switchToClientView()" class="flex items-center gap-3 text-left focus:outline-none group">
-        <div class="h-12 flex items-center">
+      <!-- Logo iP Track (carga logo-iptrack.png y tiene respaldo SVG idéntico a la imagen) -->
+      <button onclick="switchToClientView()" class="flex items-center text-left focus:outline-none group">
+        <div class="h-14 sm:h-16 flex items-center">
           <img
             src="logo-iptrack.png"
             alt="iP Track - Powered by Inversiones Pérez"
-            class="h-12 w-auto object-contain"
+            class="h-14 sm:h-16 w-auto object-contain"
             onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
           />
-          <!-- Respaldo SVG idéntico al logo adjunto -->
-          <div id="logo-fallback" class="hidden flex items-center gap-2.5">
-            <svg width="46" height="36" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="26" y="14" width="44" height="34" rx="5" fill="#0F172A"/>
-              <path d="M73 24H89C92 24 94.5 25.8 95.5 28.6L99 39V48H73V24Z" fill="#0F172A"/>
-              <path d="M77 28H87.5L90.5 36H77V28Z" fill="#FFFFFF"/>
-              <circle cx="43" cy="50" r="8" fill="#0F172A"/>
-              <circle cx="43" cy="50" r="3.5" fill="#FFFFFF"/>
-              <circle cx="85" cy="50" r="8" fill="#0F172A"/>
-              <circle cx="85" cy="50" r="3.5" fill="#FFFFFF"/>
-              <path d="M12 72C42 57 78 57 108 72C78 64 42 64 12 72Z" fill="#009B55"/>
+          <!-- Respaldo SVG con la disposición exacta de la imagen -->
+          <div id="logo-fallback" class="hidden flex flex-col items-center justify-center select-none">
+            <svg width="96" height="32" viewBox="0 0 180 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-0.5">
+              <!-- Caja trasera del camión -->
+              <rect x="52" y="6" width="44" height="32" rx="4" fill="#111111"/>
+              <!-- Cabina delantera del camión -->
+              <path d="M99 15H114C116.8 15 119.2 16.7 120.1 19.3L123.5 29V38H99V15Z" fill="#111111"/>
+              <!-- Ventana de la cabina -->
+              <path d="M103 19H112.5L115.2 26.5H103V19Z" fill="#FFFFFF"/>
+              <!-- Rueda trasera -->
+              <circle cx="69" cy="39" r="7.5" fill="#111111"/>
+              <circle cx="69" cy="39" r="3" fill="#FFFFFF"/>
+              <!-- Rueda delantera -->
+              <circle cx="111" cy="39" r="7.5" fill="#111111"/>
+              <circle cx="111" cy="39" r="3" fill="#FFFFFF"/>
+              <!-- Arco verde esmeralda -->
+              <path d="M18 56C64 41 116 41 162 56C116 48 64 48 18 56Z" fill="#009B55"/>
             </svg>
-            <div class="leading-none">
-              <div class="text-2xl font-extrabold tracking-tight text-slate-900">ip track</div>
-              <div class="text-[9px] font-semibold tracking-[0.18em] text-slate-500 uppercase mt-0.5">Powered by Inversiones Pérez</div>
+            <div class="text-[22px] sm:text-[25px] font-extrabold tracking-tight text-[#111111] leading-none">
+              ip track
+            </div>
+            <div class="text-[6.5px] sm:text-[7.5px] font-semibold tracking-[0.22em] text-[#222222] uppercase mt-1 leading-none">
+              POWERED BY INVERSIONES PÉREZ
             </div>
           </div>
         </div>
@@ -542,406 +550,10 @@
   <!-- LÓGICA DE APLICACIÓN                                      -->
   <!-- ========================================================= -->
   <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE SINCRONIZACIÓN EN TIEMPO REAL (FIREBASE REALTIME DB)
+    // =========================================================================
+    const FIREBASE_DB_URL = "https://iptrack-hn-default-rtdb.firebaseio.com/";
+
     const STORAGE_KEY = 'iptrack_shipments_v3';
-    const PIN_STORAGE_KEY = 'iptrack_driver_pin_v3';
-
-    // Generar los 10 códigos predeterminados (IP-2026-001 hasta IP-2026-010)
-    const DEFAULT_SHIPMENTS = {};
-    for (let i = 1; i <= 10; i++) {
-      const padded = String(i).padStart(3, '0');
-      const code = `IP-2026-${padded}`;
-      DEFAULT_SHIPMENTS[code] = {
-        code: code,
-        client: `Cliente Pedido #${padded}`,
-        destination: 'Santa Rosa de Copán',
-        notes: 'Paquete Inversiones Pérez',
-        status: 'Saliendo de bodega Lucerna, Ocotepeque',
-        progress: 15,
-        updatedAt: 'Hoy, 08:00 AM',
-        history: [
-          {
-            status: 'Saliendo de bodega Lucerna, Ocotepeque',
-            time: 'Hoy, 08:00 AM'
-          }
-        ]
-      };
-    }
-
-    let shipments = loadShipments();
-    let selectedCodes = ['IP-2026-001'];
-    let enteredPin = '';
-    let isDriverAuthenticated = false;
-
-    function loadShipments() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          // Asegurar que existan los 10 códigos
-          for (let i = 1; i <= 10; i++) {
-            const code = `IP-2026-${String(i).padStart(3, '0')}`;
-            if (!parsed[code]) {
-              parsed[code] = DEFAULT_SHIPMENTS[code];
-            }
-          }
-          return parsed;
-        }
-      } catch (e) {
-        console.error('Error cargando datos:', e);
-      }
-      return JSON.parse(JSON.stringify(DEFAULT_SHIPMENTS));
-    }
-
-    function saveShipments() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(shipments));
-      } catch (e) {
-        console.error('Error guardando datos:', e);
-      }
-    }
-
-    function getDriverPin() {
-      return localStorage.getItem(PIN_STORAGE_KEY) || '1234';
-    }
-
-    function getCurrentTimeLabel() {
-      const now = new Date();
-      return now.toLocaleTimeString('es-HN', { hour: '2-digit', minute: '2-digit', hour12: true });
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const text = document.getElementById('toast-message');
-      text.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2800);
-    }
-
-    // ---------------------------------------------------------
-    // NAVEGACIÓN ENTRE VISTAS
-    // ---------------------------------------------------------
-    function switchToClientView() {
-      document.getElementById('client-view').classList.remove('hidden');
-      document.getElementById('pin-view').classList.add('hidden');
-      document.getElementById('driver-view').classList.add('hidden');
-      document.getElementById('nav-driver-btn').classList.remove('hidden');
-      document.getElementById('nav-client-btn').classList.add('hidden');
-    }
-
-    function openDriverAccess() {
-      document.getElementById('client-view').classList.add('hidden');
-      document.getElementById('nav-driver-btn').classList.add('hidden');
-      document.getElementById('nav-client-btn').classList.remove('hidden');
-
-      if (isDriverAuthenticated) {
-        document.getElementById('pin-view').classList.add('hidden');
-        document.getElementById('driver-view').classList.remove('hidden');
-        renderDriverCodesGrid();
-      } else {
-        enteredPin = '';
-        updatePinDots();
-        document.getElementById('pin-error').classList.add('hidden');
-        document.getElementById('pin-view').classList.remove('hidden');
-        document.getElementById('driver-view').classList.add('hidden');
-      }
-    }
-
-    function logoutDriver() {
-      isDriverAuthenticated = false;
-      enteredPin = '';
-      switchToClientView();
-      showToast('Panel bloqueado');
-    }
-
-    // ---------------------------------------------------------
-    // AUTENTICACIÓN POR PIN
-    // ---------------------------------------------------------
-    function pressPinDigit(digit) {
-      if (enteredPin.length >= 4) return;
-      enteredPin += digit;
-      updatePinDots();
-
-      if (enteredPin.length === 4) {
-        if (enteredPin === getDriverPin()) {
-          isDriverAuthenticated = true;
-          document.getElementById('pin-error').classList.add('hidden');
-          document.getElementById('pin-view').classList.add('hidden');
-          document.getElementById('driver-view').classList.remove('hidden');
-          renderDriverCodesGrid();
-          showToast('Acceso concedido');
-        } else {
-          document.getElementById('pin-error').classList.remove('hidden');
-          setTimeout(() => {
-            enteredPin = '';
-            updatePinDots();
-          }, 450);
-        }
-      }
-    }
-
-    function deletePinDigit() {
-      enteredPin = enteredPin.slice(0, -1);
-      updatePinDots();
-      document.getElementById('pin-error').classList.add('hidden');
-    }
-
-    function updatePinDots() {
-      for (let i = 0; i < 4; i++) {
-        const dot = document.getElementById(`pin-dot-${i}`);
-        if (i < enteredPin.length) {
-          dot.classList.add('bg-[#009B55]', 'border-[#009B55]');
-          dot.classList.remove('border-slate-300');
-        } else {
-          dot.classList.remove('bg-[#009B55]', 'border-[#009B55]');
-          dot.classList.add('border-slate-300');
-        }
-      }
-    }
-
-    function changeDriverPin() {
-      const val = document.getElementById('new-pin-input').value.trim();
-      if (!/^\d{4}$/.test(val)) {
-        showToast('El PIN debe tener exactamente 4 números');
-        return;
-      }
-      localStorage.setItem(PIN_STORAGE_KEY, val);
-      document.getElementById('new-pin-input').value = '';
-      showToast('PIN actualizado correctamente');
-    }
-
-    // ---------------------------------------------------------
-    // VISTA DE CONSULTA DEL CLIENTE
-    // ---------------------------------------------------------
-    function handleSearchSubmit(e) {
-      e.preventDefault();
-      const raw = document.getElementById('tracking-input').value.trim().toUpperCase();
-      if (!raw) return;
-      searchTrackingCode(raw);
-    }
-
-    function searchTrackingCode(codeInput) {
-      // Normalizar si el cliente escribe sin guiones (ej. IP2026001 -> IP-2026-001)
-      let normalized = codeInput.replace(/\s+/g, '').toUpperCase();
-      if (/^IP\d{7}$/.test(normalized)) {
-        normalized = `${normalized.slice(0, 2)}-${normalized.slice(2, 6)}-${normalized.slice(6)}`;
-      }
-
-      const item = shipments[normalized];
-      const emptyEl = document.getElementById('client-empty-state');
-      const notFoundEl = document.getElementById('client-not-found');
-      const resultEl = document.getElementById('client-result');
-
-      emptyEl.classList.add('hidden');
-
-      if (!item) {
-        resultEl.classList.add('hidden');
-        notFoundEl.classList.remove('hidden');
-        return;
-      }
-
-      notFoundEl.classList.add('hidden');
-      resultEl.classList.remove('hidden');
-
-      document.getElementById('res-code').textContent = item.code;
-      document.getElementById('res-status').textContent = item.status;
-      document.getElementById('res-updated').textContent = item.updatedAt;
-      document.getElementById('res-destination').textContent = item.destination;
-      document.getElementById('res-client').textContent = item.client;
-      document.getElementById('res-notes').textContent = item.notes;
-      document.getElementById('res-progress-text').textContent = `${item.progress}%`;
-      document.getElementById('res-progress-bar').style.width = `${item.progress}%`;
-
-      const badgeText = document.getElementById('res-badge-text');
-      const badgeBox = document.getElementById('res-live-badge');
-      if (item.status.toLowerCase().includes('entregado')) {
-        badgeText.textContent = 'ENTREGADO';
-        badgeBox.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold';
-      } else {
-        badgeText.textContent = 'EN VIVO';
-        badgeBox.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#009B55] text-xs font-bold';
-      }
-
-      // Renderizar historial cronológico
-      const timelineEl = document.getElementById('res-timeline');
-      timelineEl.innerHTML = item.history.map((entry, idx) => {
-        const isFirst = idx === 0;
-        return `
-          <div class="flex items-start gap-3.5">
-            <div class="flex flex-col items-center">
-              <div class="w-3.5 h-3.5 rounded-full mt-1 ${isFirst ? 'bg-[#009B55] ring-4 ring-emerald-100' : 'bg-slate-300'}"></div>
-              ${idx < item.history.length - 1 ? '<div class="w-0.5 h-8 bg-slate-200 mt-1"></div>' : ''}
-            </div>
-            <div class="flex-1 pb-1">
-              <div class="text-sm font-bold ${isFirst ? 'text-slate-900' : 'text-slate-600'}">${entry.status}</div>
-              <div class="text-xs text-slate-400 mt-0.5">${entry.time}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // ---------------------------------------------------------
-    // PANEL DE CONTROL DEL REPARTIDOR (SELECCIÓN MÚLTIPLE)
-    // ---------------------------------------------------------
-    function renderDriverCodesGrid() {
-      const grid = document.getElementById('driver-codes-grid');
-      const codes = Object.keys(shipments).sort();
-
-      grid.innerHTML = codes.map(code => {
-        const isSelected = selectedCodes.includes(code);
-        const item = shipments[code];
-        const isDelivered = item.status.toLowerCase().includes('entregado');
-        return `
-          <button
-            onclick="toggleCodeSelection('${code}')"
-            class="p-3 rounded-2xl border text-left transition active:scale-95 flex flex-col justify-between ${
-              isSelected
-                ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
-            }"
-          >
-            <div class="flex items-center justify-between w-full">
-              <span class="text-xs font-extrabold tracking-tight">${code}</span>
-              <span class="w-4 h-4 rounded-md flex items-center justify-center text-[10px] font-bold ${
-                isSelected ? 'bg-[#009B55] text-white' : 'border border-slate-300 bg-white'
-              }">
-                ${isSelected ? '✓' : ''}
-              </span>
-            </div>
-            <div class="text-[10px] mt-1.5 truncate ${isSelected ? 'text-emerald-300' : isDelivered ? 'text-[#009B55] font-bold' : 'text-slate-500'}">
-              ${item.status}
-            </div>
-          </button>
-        `;
-      }).join('');
-
-      updateSelectedSummary();
-    }
-
-    function toggleCodeSelection(code) {
-      if (selectedCodes.includes(code)) {
-        if (selectedCodes.length > 1) {
-          selectedCodes = selectedCodes.filter(c => c !== code);
-        }
-      } else {
-        selectedCodes.push(code);
-      }
-      renderDriverCodesGrid();
-    }
-
-    function selectAllCodes() {
-      selectedCodes = Object.keys(shipments).sort();
-      renderDriverCodesGrid();
-      showToast('Las 10 guías seleccionadas');
-    }
-
-    function clearSelectedCodes() {
-      selectedCodes = ['IP-2026-001'];
-      renderDriverCodesGrid();
-    }
-
-    function updateSelectedSummary() {
-      const countLabel = document.getElementById('selected-count-label');
-      countLabel.textContent = selectedCodes.length === 1
-        ? '1 guía (IP-2026-' + selectedCodes[0].slice(-3) + ')'
-        : `${selectedCodes.length} guías seleccionadas`;
-
-      const primaryCode = selectedCodes[0];
-      const primaryItem = shipments[primaryCode];
-      if (primaryItem) {
-        document.getElementById('primary-selected-code').textContent = primaryCode;
-        document.getElementById('primary-selected-status').textContent = primaryItem.status;
-        document.getElementById('edit-details-code').textContent = primaryCode;
-        document.getElementById('edit-client-name').value = primaryItem.client;
-        document.getElementById('edit-destination').value = primaryItem.destination;
-        document.getElementById('edit-notes').value = primaryItem.notes;
-      }
-    }
-
-    function applyRouteStatus(newStatus, progressValue) {
-      if (selectedCodes.length === 0) {
-        showToast('Selecciona al menos una guía');
-        return;
-      }
-
-      const timeStr = `Hoy, ${getCurrentTimeLabel()}`;
-      selectedCodes.forEach(code => {
-        const item = shipments[code];
-        if (!item) return;
-        item.status = newStatus;
-        item.progress = progressValue;
-        item.updatedAt = timeStr;
-        item.history.unshift({
-          status: newStatus,
-          time: timeStr
-        });
-      });
-
-      saveShipments();
-      renderDriverCodesGrid();
-      showToast(`Actualizado (${selectedCodes.length}): ${newStatus}`);
-    }
-
-    function publishCustomLocation() {
-      const place = document.getElementById('custom-location-input').value.trim();
-      if (!place) {
-        showToast('Escribe el nombre del lugar actual');
-        return;
-      }
-      const fullStatus = `Ubicación actual: ${place}`;
-      applyRouteStatus(fullStatus, 65);
-    }
-
-    function saveShipmentDetails() {
-      const primaryCode = selectedCodes[0];
-      const item = shipments[primaryCode];
-      if (!item) return;
-
-      item.client = document.getElementById('edit-client-name').value.trim() || item.client;
-      item.destination = document.getElementById('edit-destination').value.trim() || item.destination;
-      item.notes = document.getElementById('edit-notes').value.trim() || item.notes;
-
-      saveShipments();
-      renderDriverCodesGrid();
-      showToast(`Datos guardados para ${primaryCode}`);
-    }
-
-    function previewSelectedAsClient() {
-      const primaryCode = selectedCodes[0];
-      switchToClientView();
-      document.getElementById('tracking-input').value = primaryCode;
-      searchTrackingCode(primaryCode);
-    }
-
-    function shareWhatsAppLink() {
-      const primaryCode = selectedCodes[0];
-      const item = shipments[primaryCode];
-      const baseUrl = window.location.href.split('?')[0];
-      const shareUrl = `${baseUrl}?guia=${primaryCode}`;
-      const message = `Hola, rastrea tu pedido de *Inversiones Pérez* con la guía *${primaryCode}*.\nEstado actual: *${item.status}*.\nConsulta aquí: ${shareUrl}`;
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, '_blank');
-    }
-
-    // ---------------------------------------------------------
-    // INICIALIZACIÓN AL CARGAR LA PÁGINA
-    // ---------------------------------------------------------
-    window.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide) {
-        lucide.createIcons();
-      }
-
-      // Verificar si la URL trae ?guia=IP-2026-001
-      const params = new URLSearchParams(window.location.search);
-      const urlGuide = params.get('guia');
-      if (urlGuide) {
-        document.getElementById('tracking-input').value = urlGuide.toUpperCase();
-        searchTrackingCode(urlGuide.toUpperCase());
-      }
-    });
-  </script>
-</body>
-</html>
+// ... existing code ... -->
