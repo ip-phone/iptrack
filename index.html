@@ -13,6 +13,10 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
+    button, a {
+      touch-action: manipulation;
+      cursor: pointer;
+    }
     body {
       background-color: #F8FAFC;
       color: #0F172A;
@@ -246,7 +250,7 @@
   <!-- ========================================================= -->
   <!-- 2. PANTALLA DE PIN PARA REPARTIDOR                        -->
   <!-- ========================================================= -->
-  <section id="pin-view" class="hidden flex-1 max-w-md w-full mx-auto px-4 py-8 flex flex-col justify-center">
+  <section id="pin-view" class="hidden flex-1 max-w-md w-full mx-auto px-4 py-8 flex-col justify-center">
     <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 text-center">
       <div class="w-14 h-14 rounded-2xl bg-slate-900 text-[#009B55] flex items-center justify-center mx-auto mb-3">
         <i data-lucide="lock" class="w-7 h-7"></i>
@@ -577,29 +581,40 @@
     }
 
     function switchToClientView() {
-      document.getElementById('client-view').classList.remove('hidden');
-      document.getElementById('pin-view').classList.add('hidden');
-      document.getElementById('driver-view').classList.add('hidden');
-      document.getElementById('nav-driver-btn').classList.remove('hidden');
-      document.getElementById('nav-client-btn').classList.add('hidden');
+      const clientView = document.getElementById('client-view');
+      const pinView = document.getElementById('pin-view');
+      const driverView = document.getElementById('driver-view');
+      if (clientView) clientView.classList.remove('hidden');
+      if (pinView) { pinView.classList.add('hidden'); pinView.classList.remove('flex'); }
+      if (driverView) driverView.classList.add('hidden');
+      const navDriver = document.getElementById('nav-driver-btn');
+      const navClient = document.getElementById('nav-client-btn');
+      if (navDriver) navDriver.classList.remove('hidden');
+      if (navClient) navClient.classList.add('hidden');
     }
 
     function openDriverAccess() {
-      document.getElementById('client-view').classList.add('hidden');
-      document.getElementById('nav-driver-btn').classList.add('hidden');
-      document.getElementById('nav-client-btn').classList.remove('hidden');
+      const clientView = document.getElementById('client-view');
+      const pinView = document.getElementById('pin-view');
+      const driverView = document.getElementById('driver-view');
+      const navDriver = document.getElementById('nav-driver-btn');
+      const navClient = document.getElementById('nav-client-btn');
+      if (clientView) clientView.classList.add('hidden');
+      if (navDriver) navDriver.classList.add('hidden');
+      if (navClient) navClient.classList.remove('hidden');
 
       if (isDriverAuthenticated) {
-        document.getElementById('pin-view').classList.add('hidden');
-        document.getElementById('driver-view').classList.remove('hidden');
+        if (pinView) { pinView.classList.add('hidden'); pinView.classList.remove('flex'); }
+        if (driverView) driverView.classList.remove('hidden');
         renderDriverCodesGrid();
         updateDriverSelectionInfo();
       } else {
         currentPinEntry = '';
         updatePinDots();
-        document.getElementById('pin-error').classList.add('hidden');
-        document.getElementById('pin-view').classList.remove('hidden');
-        document.getElementById('driver-view').classList.add('hidden');
+        const pinErr = document.getElementById('pin-error');
+        if (pinErr) pinErr.classList.add('hidden');
+        if (pinView) { pinView.classList.remove('hidden'); pinView.classList.add('flex'); }
+        if (driverView) driverView.classList.add('hidden');
       }
     }
 
@@ -759,8 +774,10 @@
         setTimeout(() => {
           if (currentPinEntry === getDriverPin()) {
             isDriverAuthenticated = true;
-            document.getElementById('pin-view').classList.add('hidden');
-            document.getElementById('driver-view').classList.remove('hidden');
+            const pinView = document.getElementById('pin-view');
+            const driverView = document.getElementById('driver-view');
+            if (pinView) { pinView.classList.add('hidden'); pinView.classList.remove('flex'); }
+            if (driverView) driverView.classList.remove('hidden');
             renderDriverCodesGrid();
             updateDriverSelectionInfo();
             showToast('Acceso concedido');
@@ -1062,6 +1079,22 @@
     window.shareWhatsAppLink = shareWhatsAppLink;
 
     async function initApp() {
+      // Enlazar eventos directos además de onclick para máxima compatibilidad en Safari iOS
+      const navDriverBtn = document.getElementById('nav-driver-btn');
+      if (navDriverBtn) {
+        navDriverBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          openDriverAccess();
+        });
+      }
+      const navClientBtn = document.getElementById('nav-client-btn');
+      if (navClientBtn) {
+        navClientBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          switchToClientView();
+        });
+      }
+
       try {
         const params = new URLSearchParams(window.location.search);
         const urlGuide = params.get('guia') || params.get('code');
