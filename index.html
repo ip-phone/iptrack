@@ -556,4 +556,495 @@
     const FIREBASE_DB_URL = "https://iptrack-hn-default-rtdb.firebaseio.com/";
 
     const STORAGE_KEY = 'iptrack_shipments_v3';
-// ... existing code ... -->
+    const PIN_STORAGE_KEY = 'iptrack_driver_pin_v3';
+    const FIXED_CODES = [
+      'IP-2026-001', 'IP-2026-002', 'IP-2026-003', 'IP-2026-004', 'IP-2026-005',
+      'IP-2026-006', 'IP-2026-007', 'IP-2026-008', 'IP-2026-009', 'IP-2026-010'
+    ];
+
+    function buildDefaultShipments() {
+      const data = {};
+      FIXED_CODES.forEach((code, idx) => {
+        data[code] = {
+          code: code,
+          client: `Cliente #${idx + 1}`,
+          destination: 'Santa Rosa de Copán',
+          notes: 'Paquete Comercial · Inversiones Pérez',
+          status: 'Saliendo de bodega Lucerna, Ocotepeque',
+          progress: 15,
+          updatedAt: 'Hoy, 08:00 AM',
+          history: [
+            {
+              status: 'Saliendo de bodega Lucerna, Ocotepeque',
+              time: 'Hoy, 08:00 AM'
+            }
+          ]
+        };
+      });
+      return data;
+    }
+
+    function loadShipmentsLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const initial = buildDefaultShipments();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+          return initial;
+        }
+        const parsed = JSON.parse(raw);
+        const defaults = buildDefaultShipments();
+        FIXED_CODES.forEach(code => {
+          if (!parsed[code]) parsed[code] = defaults[code];
+        });
+        return parsed;
+      } catch (e) {
+        return buildDefaultShipments();
+      }
+    }
+
+    let shipments = loadShipmentsLocal();
+    let selectedDriverCodes = ['IP-2026-001'];
+    let currentPinEntry = '';
+    let isDriverAuthenticated = false;
+    let activeClientCode = '';
+
+    function getCleanFirebaseUrl() {
+      if (!FIREBASE_DB_URL || typeof FIREBASE_DB_URL !== 'string') return '';
+      return FIREBASE_DB_URL.trim().replace(/\/+$/, '');
+    }
+
+    async function syncFromCloud() {
+      const baseUrl = getCleanFirebaseUrl();
+      if (!baseUrl) return;
+      try {
+        const response = await fetch(`${baseUrl}/shipments.json?t=${Date.now()}`);
+        if (!response.ok) return;
+        const cloudData = await response.json();
+        if (cloudData && typeof cloudData === 'object') {
+          const defaults = buildDefaultShipments();
+          FIXED_CODES.forEach(code => {
+            if (cloudData[code]) {
+              if (!Array.isArray(cloudData[code].history)) {
+                cloudData[code].history = [{
+                  status: cloudData[code].status || 'En tránsito',
+                  time: cloudData[code].updatedAt || 'Reciente'
+                }];
+              }
+              shipments[code] = cloudData[code];
+            } else if (!shipments[code]) {
+              shipments[code] = defaults[code];
+            }
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(shipments));
+          refreshVisibleViews();
+        } else if (cloudData === null) {
+          await pushToCloud();
+        }
+      } catch (e) {
+        console.warn('Esperando conexión con Firebase:', e);
+      }
+    }
+
+    async function pushToCloud() {
+      const baseUrl = getCleanFirebaseUrl();
+      if (!baseUrl) return;
+      try {
+        await fetch(`${baseUrl}/shipments.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(shipments)
+        });
+      } catch (e) {
+        console.warn('Error subiendo cambios a Firebase:', e);
+      }
+    }
+
+    function saveShipments() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(shipments));
+      } catch (e) {
+        console.error('Error guardando datos locales', e);
+      }
+      pushToCloud();
+    }
+
+    function refreshVisibleViews() {
+      if (activeClientCode && !document.getElementById('client-view').classList.contains('hidden')) {
+        searchTrackingCode(activeClientCode, true);
+      }
+      if (isDriverAuthenticated && !document.getElementById('driver-view').classList.contains('hidden')) {
+        renderDriverCodesGrid();
+        updateDriverSelectionInfo();
+      }
+    }
+
+    function getDriverPin() {
+      return localStorage.getItem(PIN_STORAGE_KEY) || '1234';
+    }
+
+    function formatNowTime() {
+      const now = new Date();
+      return 'Hoy, ' + now.toLocaleTimeString('es-HN', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function normalizeCode(raw) {
+      const cleaned = raw.trim().toUpperCase().replace(/\s+/g, '');
+      const match = cleaned.match(/^IP-?2026-?(\d{1,3})$/);
+      if (match) {
+        return `IP-2026-${match[1].padStart(3, '0')}`;
+      }
+      return cleaned;
+    }
+
+    // =========================================================
+    // NAVEGACIÓN ENTRE VISTAS
+    // =========================================================
+    function switchToClientView() {
+      document.getElementById('client-view').classList.remove('hidden');
+      document.getElementById('pin-view').classList.add('hidden');
+      document.getElementById('driver-view').classList.add('hidden');
+      document.getElementById('nav-driver-btn').classList.remove('hidden');
+      document.getElementById('nav-client-btn').classList.add('hidden');
+    }
+
+    function openDriverAccess() {
+      document.getElementById('client-view').classList.add('hidden');
+      document.getElementById('nav-driver-btn').classList.add('hidden');
+      document.getElementById('nav-client-btn').classList.remove('hidden');
+
+      if (isDriverAuthenticated) {
+        document.getElementById('pin-view').classList.add('hidden');
+        document.getElementById('driver-view').classList.remove('hidden');
+        renderDriverCodesGrid();
+        updateDriverSelectionInfo();
+      } else {
+        currentPinEntry = '';
+        updatePinDots();
+        document.getElementById('pin-error').classList.add('hidden');
+        document.getElementById('pin-view').classList.remove('hidden');
+        document.getElementById('driver-view').classList.add('hidden');
+      }
+    }
+
+    function logoutDriver() {
+      isDriverAuthenticated = false;
+      currentPinEntry = '';
+      switchToClientView();
+      showToast('Panel bloqueado');
+    }
+
+    // =========================================================
+    // TECLADO PIN DEL REPARTIDOR
+    // =========================================================
+    function pressPinDigit(digit) {
+      if (currentPinEntry.length >= 4) return;
+      currentPinEntry += digit;
+      updatePinDots();
+
+      if (currentPinEntry.length === 4) {
+        setTimeout(() => {
+          if (currentPinEntry === getDriverPin()) {
+            isDriverAuthenticated = true;
+            document.getElementById('pin-view').classList.add('hidden');
+            document.getElementById('driver-view').classList.remove('hidden');
+            renderDriverCodesGrid();
+            updateDriverSelectionInfo();
+            showToast('Acceso concedido');
+          } else {
+            document.getElementById('pin-error').classList.remove('hidden');
+            currentPinEntry = '';
+            updatePinDots();
+          }
+        }, 120);
+      }
+    }
+
+    function deletePinDigit() {
+      currentPinEntry = currentPinEntry.slice(0, -1);
+      updatePinDots();
+    }
+
+    function updatePinDots() {
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById(`pin-dot-${i}`);
+        if (i < currentPinEntry.length) {
+          dot.classList.remove('border-slate-300');
+          dot.classList.add('bg-[#009B55]', 'border-[#009B55]');
+        } else {
+          dot.classList.remove('bg-[#009B55]', 'border-[#009B55]');
+          dot.classList.add('border-slate-300');
+        }
+      }
+    }
+
+    // =========================================================
+    // LÓGICA DE CONSULTA DEL CLIENTE
+    // =========================================================
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      const inputVal = document.getElementById('tracking-input').value;
+      if (!inputVal.trim()) return;
+      searchTrackingCode(inputVal, false);
+    }
+
+    function searchTrackingCode(rawCode, silent = false) {
+      const code = normalizeCode(rawCode);
+      document.getElementById('tracking-input').value = code;
+      const item = shipments[code];
+
+      document.getElementById('client-empty-state').classList.add('hidden');
+
+      if (!item) {
+        activeClientCode = '';
+        document.getElementById('client-result').classList.add('hidden');
+        document.getElementById('client-not-found').classList.remove('hidden');
+        return;
+      }
+
+      activeClientCode = code;
+      document.getElementById('client-not-found').classList.add('hidden');
+      document.getElementById('client-result').classList.remove('hidden');
+
+      document.getElementById('res-code').textContent = item.code;
+      document.getElementById('res-status').textContent = item.status;
+      document.getElementById('res-updated').textContent = item.updatedAt;
+      document.getElementById('res-destination').textContent = item.destination;
+      document.getElementById('res-client').textContent = item.client;
+      document.getElementById('res-notes').textContent = item.notes;
+
+      const isDelivered = item.status.toLowerCase() === 'entregado' || item.progress >= 100;
+      const progress = isDelivered ? 100 : (item.progress || 25);
+      document.getElementById('res-progress-text').textContent = `${progress}%`;
+      document.getElementById('res-progress-bar').style.width = `${progress}%`;
+
+      const badgeText = document.getElementById('res-badge-text');
+      badgeText.textContent = isDelivered ? 'ENTREGADO' : 'EN RUTA';
+
+      // Renderizar Historial
+      const timeline = document.getElementById('res-timeline');
+      timeline.innerHTML = '';
+      const historyList = Array.isArray(item.history) ? item.history : [];
+      historyList.forEach((entry, idx) => {
+        const isFirst = idx === 0;
+        const row = document.createElement('div');
+        row.className = 'flex items-start gap-3';
+        row.innerHTML = `
+          <div class="mt-1 w-3 h-3 rounded-full shrink-0 ${isFirst ? 'bg-[#009B55] ring-4 ring-emerald-100' : 'bg-slate-300'}"></div>
+          <div class="flex-1 pb-3 border-b border-slate-100 last:border-none">
+            <div class="text-sm font-bold ${isFirst ? 'text-slate-900' : 'text-slate-600'}">${entry.status}</div>
+            <div class="text-xs text-slate-400 mt-0.5">${entry.time}</div>
+          </div>
+        `;
+        timeline.appendChild(row);
+      });
+
+      if (!silent) {
+        lucide.createIcons();
+      }
+    }
+
+    // =========================================================
+    // LÓGICA DEL PANEL DE REPARTIDOR (SELECCIÓN MÚLTIPLE + 1 TOQUE)
+    // =========================================================
+    function renderDriverCodesGrid() {
+      const grid = document.getElementById('driver-codes-grid');
+      grid.innerHTML = '';
+
+      FIXED_CODES.forEach(code => {
+        const isSelected = selectedDriverCodes.includes(code);
+        const item = shipments[code];
+        const shortNum = code.replace('IP-2026-', '#');
+        const isDelivered = item && item.status.toLowerCase() === 'entregado';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => toggleDriverCode(code);
+        btn.className = `p-3 rounded-2xl border text-left transition active:scale-95 flex flex-col justify-between ${
+          isSelected
+            ? 'bg-slate-900 text-white border-slate-900 shadow-sm ring-2 ring-[#009B55]'
+            : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
+        }`;
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-extrabold tracking-tight">${shortNum}</span>
+            <span class="w-4 h-4 rounded-md flex items-center justify-center text-[10px] font-bold ${
+              isSelected ? 'bg-[#009B55] text-white' : 'bg-white border border-slate-300 text-transparent'
+            }">✓</span>
+          </div>
+          <div class="text-[11px] font-bold mt-1 truncate ${isSelected ? 'text-emerald-400' : 'text-slate-600'}">${code}</div>
+          <div class="text-[10px] mt-0.5 truncate ${
+            isDelivered ? 'text-[#009B55] font-bold' : (isSelected ? 'text-slate-300' : 'text-slate-400')
+          }">${item ? item.status : ''}</div>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleDriverCode(code) {
+      if (selectedDriverCodes.includes(code)) {
+        if (selectedDriverCodes.length > 1) {
+          selectedDriverCodes = selectedDriverCodes.filter(c => c !== code);
+        } else {
+          showToast('Debe quedar al menos 1 guía seleccionada');
+        }
+      } else {
+        selectedDriverCodes.push(code);
+      }
+      renderDriverCodesGrid();
+      updateDriverSelectionInfo();
+    }
+
+    function selectAllCodes() {
+      selectedDriverCodes = [...FIXED_CODES];
+      renderDriverCodesGrid();
+      updateDriverSelectionInfo();
+      showToast('10 guías seleccionadas');
+    }
+
+    function clearSelectedCodes() {
+      selectedDriverCodes = ['IP-2026-001'];
+      renderDriverCodesGrid();
+      updateDriverSelectionInfo();
+      showToast('Selección reiniciada a IP-2026-001');
+    }
+
+    function updateDriverSelectionInfo() {
+      const count = selectedDriverCodes.length;
+      document.getElementById('selected-count-label').textContent =
+        count === 1 ? '1 guía' : `${count} guías`;
+
+      const primaryCode = selectedDriverCodes[0] || 'IP-2026-001';
+      const item = shipments[primaryCode];
+      document.getElementById('primary-selected-code').textContent = primaryCode;
+      document.getElementById('primary-selected-status').textContent = item ? item.status : '';
+      document.getElementById('edit-details-code').textContent = primaryCode;
+
+      if (item) {
+        document.getElementById('edit-client-name').value = item.client || '';
+        document.getElementById('edit-destination').value = item.destination || '';
+        document.getElementById('edit-notes').value = item.notes || '';
+      }
+    }
+
+    function applyRouteStatus(newStatus, progressValue) {
+      if (selectedDriverCodes.length === 0) {
+        showToast('Selecciona al menos una guía');
+        return;
+      }
+
+      const timeLabel = formatNowTime();
+
+      selectedDriverCodes.forEach(code => {
+        const item = shipments[code];
+        if (!item) return;
+        item.status = newStatus;
+        item.progress = progressValue;
+        item.updatedAt = timeLabel;
+        if (!Array.isArray(item.history)) item.history = [];
+        item.history.unshift({
+          status: newStatus,
+          time: timeLabel
+        });
+      });
+
+      saveShipments();
+      renderDriverCodesGrid();
+      updateDriverSelectionInfo();
+
+      const msg = selectedDriverCodes.length === 1
+        ? `${selectedDriverCodes[0]} → ${newStatus}`
+        : `${selectedDriverCodes.length} guías → ${newStatus}`;
+      showToast(msg);
+    }
+
+    function publishCustomLocation() {
+      const rawPlace = document.getElementById('custom-location-input').value.trim();
+      if (!rawPlace) {
+        showToast('Escribe el nombre del lugar primero');
+        return;
+      }
+      const fullStatus = `Ubicación actual: ${rawPlace}`;
+      applyRouteStatus(fullStatus, 65);
+    }
+
+    function saveShipmentDetails() {
+      const primaryCode = selectedDriverCodes[0] || 'IP-2026-001';
+      const item = shipments[primaryCode];
+      if (!item) return;
+
+      item.client = document.getElementById('edit-client-name').value.trim() || item.client;
+      item.destination = document.getElementById('edit-destination').value.trim() || item.destination;
+      item.notes = document.getElementById('edit-notes').value.trim() || item.notes;
+
+      saveShipments();
+      showToast(`Datos guardados para ${primaryCode}`);
+    }
+
+    function changeDriverPin() {
+      const newPin = document.getElementById('new-pin-input').value.trim();
+      if (!/^\d{4}$/.test(newPin)) {
+        showToast('El PIN debe tener exactamente 4 números');
+        return;
+      }
+      localStorage.setItem(PIN_STORAGE_KEY, newPin);
+      document.getElementById('new-pin-input').value = '';
+      showToast('Nuevo PIN guardado correctamente');
+    }
+
+    function previewSelectedAsClient() {
+      const primaryCode = selectedDriverCodes[0] || 'IP-2026-001';
+      switchToClientView();
+      searchTrackingCode(primaryCode, false);
+    }
+
+    function shareWhatsAppLink() {
+      const primaryCode = selectedDriverCodes[0] || 'IP-2026-001';
+      const item = shipments[primaryCode];
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      const trackingUrl = `${baseUrl}?guia=${encodeURIComponent(primaryCode)}`;
+      const message = `Hola ${item.client}, rastrea tu pedido de Inversiones Pérez en vivo aquí:\n\nGuía: *${primaryCode}*\nEstado: ${item.status}\nEnlace: ${trackingUrl}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // =========================================================
+    // INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================
+    window.addEventListener('storage', (event) => {
+      if (event.key === STORAGE_KEY && event.newValue) {
+        try {
+          shipments = JSON.parse(event.newValue);
+          refreshVisibleViews();
+        } catch (e) {}
+      }
+    });
+
+    window.onload = async function () {
+      lucide.createIcons();
+
+      const params = new URLSearchParams(window.location.search);
+      const urlGuide = params.get('guia') || params.get('code');
+      if (urlGuide) {
+        searchTrackingCode(urlGuide, false);
+      }
+
+      // Sincronizar datos iniciales desde Firebase y mantener actualización cada 4 segundos
+      await syncFromCloud();
+      setInterval(syncFromCloud, 4000);
+    };
+  </script>
+</body>
+</html>
