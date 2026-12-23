@@ -934,55 +934,17 @@
     }
 
     function clearSelectedCodes() {
-      selectedDriverCodes = ['IP-2026-001'];
-      renderDriverCodesGrid();
-      updateDriverSelectionInfo();
-      showToast('Selección reiniciada a IP-2026-001');
-    }
-
-    function updateDriverSelectionInfo() {
-      const count = selectedDriverCodes.length;
-      document.getElementById('selected-count-label').textContent =
-        count === 1 ? '1 guía' : `${count} guías`;
-
-      const primaryCode = selectedDriverCodes[0] || 'IP-2026-001';
-      const item = shipments[primaryCode];
-      document.getElementById('primary-selected-code').textContent = primaryCode;
-      document.getElementById('primary-selected-status').textContent = item ? item.status : '';
-      document.getElementById('edit-details-code').textContent = primaryCode;
-
-      if (item) {
-        document.getElementById('edit-client-name').value = item.client || '';
-        document.getElementById('edit-destination').value = item.destination || '';
-        document.getElementById('edit-notes').value = item.notes || '';
-      }
-    }
-
-    function applyRouteStatus(newStatus, progressValue) {
-      if (selectedDriverCodes.length === 0) {
-        showToast('Selecciona al menos una guía');
-        return;
-      }
-
       const timeLabel = formatNowTime();
-
       selectedDriverCodes.forEach(code => {
         const item = shipments[code];
         if (!item) return;
-        item.status = newStatus;
-        item.progress = progressValue;
         item.updatedAt = timeLabel;
-
-        // Actualizar el Destino únicamente cuando se presiona "En ruta a..."
-        if (newStatus.toLowerCase().startsWith('en ruta a ')) {
-          item.destination = newStatus.replace(/^en ruta a\s+/i, '').trim();
-        }
-
-        if (!Array.isArray(item.history)) item.history = [];
-        item.history.unshift({
-          status: newStatus,
-          time: timeLabel
-        });
+        item.history = [
+          {
+            status: item.status || 'Saliendo de bodega Lucerna, Ocotepeque',
+            time: timeLabel
+          }
+        ];
       });
 
       saveShipments();
@@ -990,8 +952,8 @@
       updateDriverSelectionInfo();
 
       const msg = selectedDriverCodes.length === 1
-        ? `${selectedDriverCodes[0]} → ${newStatus}`
-        : `${selectedDriverCodes.length} guías → ${newStatus}`;
+        ? `Historial limpiado para ${selectedDriverCodes[0]}`
+        : `Historial limpiado para ${selectedDriverCodes.length} guías`;
       showToast(msg);
     }
 
