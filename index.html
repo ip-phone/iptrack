@@ -1068,7 +1068,8 @@
 
       const nowStr = formatNowTime();
       const routeMatch = statusText.match(/^En ruta a\s+(.+)$/i);
-      const extractedDestination = routeMatch ? routeMatch[1].trim() : null;
+      const isMiamiStep = statusText === 'Recibido en bodega Miami, Florida' || statusText === 'Saliendo de bodega Miami, Florida ruta Honduras';
+      const extractedDestination = isMiamiStep ? 'Honduras' : (routeMatch ? routeMatch[1].trim() : null);
 
       selectedCodes.forEach(code => {
         const current = shipments[code];
