@@ -683,6 +683,12 @@
     }
 
     async function syncFromCloud() {
+      // No sobreescribir el panel mientras el repartidor está operando en él
+      const driverView = document.getElementById('driver-view');
+      if (isDriverAuthenticated && driverView && !driverView.classList.contains('hidden')) {
+        return;
+      }
+
       const baseUrl = getCleanFirebaseUrl();
       if (!baseUrl) return;
       try {
@@ -711,6 +717,24 @@
         }
       } catch (e) {
         console.warn('Esperando conexión con Firebase:', e);
+      }
+    }
+
+    let isSavingToCloud = false;
+    async function pushToCloud() {
+      const baseUrl = getCleanFirebaseUrl();
+      if (!baseUrl || isSavingToCloud) return;
+      isSavingToCloud = true;
+      try {
+        await fetch(`${baseUrl}/shipments.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(shipments)
+        });
+      } catch (e) {
+        console.warn('Error subiendo cambios a Firebase:', e);
+      } finally {
+        isSavingToCloud = false;
       }
     }
 
