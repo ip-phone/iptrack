@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     * {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -61,19 +60,13 @@
           <!-- Respaldo SVG con la disposición exacta de la imagen -->
           <div id="logo-fallback" class="hidden flex flex-col items-center justify-center select-none">
             <svg width="96" height="32" viewBox="0 0 180 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-0.5">
-              <!-- Caja trasera del camión -->
               <rect x="52" y="6" width="44" height="32" rx="4" fill="#111111"/>
-              <!-- Cabina delantera del camión -->
               <path d="M99 15H114C116.8 15 119.2 16.7 120.1 19.3L123.5 29V38H99V15Z" fill="#111111"/>
-              <!-- Ventana de la cabina -->
               <path d="M103 19H112.5L115.2 26.5H103V19Z" fill="#FFFFFF"/>
-              <!-- Rueda trasera -->
               <circle cx="69" cy="39" r="7.5" fill="#111111"/>
               <circle cx="69" cy="39" r="3" fill="#FFFFFF"/>
-              <!-- Rueda delantera -->
               <circle cx="111" cy="39" r="7.5" fill="#111111"/>
               <circle cx="111" cy="39" r="3" fill="#FFFFFF"/>
-              <!-- Arco verde esmeralda -->
               <path d="M18 56C64 41 116 41 162 56C116 48 64 48 18 56Z" fill="#009B55"/>
             </svg>
             <div class="text-[22px] sm:text-[25px] font-extrabold tracking-tight text-[#111111] leading-none">
@@ -90,18 +83,20 @@
       <div class="flex items-center gap-2">
         <button
           id="nav-driver-btn"
+          type="button"
           onclick="openDriverAccess()"
-          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-semibold transition shadow-sm"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer"
         >
-          <i data-lucide="truck" class="w-4 h-4 text-[#009B55]"></i>
+          <svg class="w-4 h-4 text-[#009B55]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
           <span>Repartidor</span>
         </button>
         <button
           id="nav-client-btn"
+          type="button"
           onclick="switchToClientView()"
-          class="hidden inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 text-xs sm:text-sm font-semibold transition"
+          class="hidden inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer"
         >
-          <i data-lucide="search" class="w-4 h-4"></i>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span>Vista Cliente</span>
         </button>
       </div>
@@ -124,7 +119,7 @@
     <!-- Buscador de Guía -->
     <section class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#009B55] mb-1.5">
-        <i data-lucide="package-search" class="w-4 h-4"></i>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/><circle cx="18.5" cy="15.5" r="2.5"/><path d="M20.27 17.27 22 19"/></svg>
         <span>Rastreo en Línea</span>
       </div>
       <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Consulta el estado de tu entrega</h1>
@@ -132,7 +127,7 @@
 
       <form onsubmit="handleSearchSubmit(event)" class="mt-4 flex flex-col sm:flex-row gap-2.5">
         <div class="relative flex-1">
-          <i data-lucide="hash" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
           <input
             id="tracking-input"
             type="text"
@@ -143,9 +138,9 @@
         </div>
         <button
           type="submit"
-          class="px-6 py-3.5 rounded-2xl bg-[#009B55] hover:bg-[#008247] active:scale-95 text-white font-bold text-sm sm:text-base transition shadow-sm flex items-center justify-center gap-2"
+          class="px-6 py-3.5 rounded-2xl bg-[#009B55] hover:bg-[#008247] active:scale-95 text-white font-bold text-sm sm:text-base transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
         >
-          <i data-lucide="search" class="w-4 h-4"></i>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span>Rastrear Pedido</span>
         </button>
       </form>
@@ -851,7 +846,7 @@
       });
 
       if (!silent) {
-        lucide.createIcons();
+        // Íconos SVG nativos integrados (no requiere librería externa)
       }
     }
 
@@ -1032,9 +1027,7 @@
       }
     });
 
-    window.onload = async function () {
-      lucide.createIcons();
-
+    async function initApp() {
       const params = new URLSearchParams(window.location.search);
       const urlGuide = params.get('guia') || params.get('code');
       if (urlGuide) {
@@ -1044,7 +1037,13 @@
       // Sincronizar datos iniciales desde Firebase y mantener actualización cada 4 segundos
       await syncFromCloud();
       setInterval(syncFromCloud, 4000);
-    };
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
